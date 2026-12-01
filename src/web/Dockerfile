@@ -1,4 +1,4 @@
-FROM node:26.13.0-slim AS base
+FROM node:26.13.1-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN npm install -g pnpm@12.8.1
@@ -39,7 +39,7 @@ EXPOSE 8000
 CMD [ "pnpm", "start" ]
 
 # Run stage
-FROM nginx:1.31.9-alpine
+FROM nginx:1.31.10-alpine
 
 COPY --from=build /app/dist /usr/share/nginx/html
 

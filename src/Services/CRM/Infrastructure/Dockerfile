@@ -1,8 +1,8 @@
 #See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100 AS dotnet-tools
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS dotnet-tools
 
 
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100 AS restore
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS restore
 WORKDIR /src
 # Central MSBuild/NuGet settings (target framework, package versions)
 COPY ["Directory.Build.props", "Directory.Packages.props", "./"]
@@ -34,7 +34,7 @@ FROM build AS build-migrator
 
 RUN dotnet ef migrations bundle --self-contained -r linux-x64 --startup-project "./Api"
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:11.0.0 AS migrator-runtime
+FROM mcr.microsoft.com/dotnet/runtime-deps:11.0.1 AS migrator-runtime
 
 COPY --from=build-migrator /src/Services/CRM/efbundle .
 
